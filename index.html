@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>happyy borndayy, bbyyy</title>
+  <meta name="description"
+    content="Sebuah halaman spesial berisi musik favorit, foto kenangan, dan surat kisah cinta kita." />
+
+  <!-- Google Fonts: Tipografi Editorial Romantis -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="candlelight-mode">
+  <!-- Kanvas Partikel Kelopak Mawar, Kunang-Kunang Cahaya & Hati -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+  <!-- Aura Bokeh Lembut di Latar Belakang -->
+  <div class="ambient-aurora" aria-hidden="true">
+    <span class="aurora-orb orb-1"></span>
+    <span class="aurora-orb orb-2"></span>
+    <span class="aurora-orb orb-3"></span>
+  </div>
+
+  <!-- Layar Pembuka (Membantu memicu musik secara halus saat diklik) -->
+  <div id="opening-gate" class="opening-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-card">
+      <div class="gate-corner corner-tl" aria-hidden="true">❦</div>
+      <div class="gate-corner corner-tr" aria-hidden="true">❦</div>
+      <div class="gate-corner corner-bl" aria-hidden="true">❦</div>
+      <div class="gate-corner corner-br" aria-hidden="true">❦</div>
+      <div class="gate-ornament" aria-hidden="true">✦ ♥ ✦</div>
+      <p class="gate-eyebrow">little gift for u</p>
+      <h1 id="gate-title" class="gate-title">hi, <span class="script-accent" data-config="partnerName">Sayang</span>
+      </h1>
+      <p class="gate-subtitle">
+        i prepared a small, warm space—filled with fav songs, portraits of our memories, and a letter about how much you
+        mean to me.
+      </p>
+      <p class="gate-whisper">“amidst all the clamor of the world, my heart is always at peace when I speak your name.”
+      </p>
+      <button id="open-gift-btn" class="btn-primary gate-btn" type="button">
+        <span class="btn-icon pulse-heart" aria-hidden="true">❤</span>
+        <span>open your gift</span>
+      </button>
+      <p class="gate-hint">tap to enter slowly &amp; let our music flow</p>
+    </div>
+  </div>
+
+  <!-- Navigasi Minimalis -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand-mark">
+        <span class="brand-heart" aria-hidden="true">♥</span>
+        <span data-config="partnerName">Alsa</span>
+      </a>
+      <nav class="site-nav" aria-label="Navigasi Halaman">
+        <a href="#musik">Music</a>
+        <a href="#galeri">Our Gallery</a>
+        <a href="#kisah">Our Love Story</a>
+        <a href="#surat">Letter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 1: HERO ROMANTIS -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-container">
+        <div class="hero-badge fade-up">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span data-config="heroTagline">for my beautiful girl</span>
+        </div>
+
+        <h1 class="hero-title fade-up delay-1">
+          <span data-config="heroTitle">happy bornday, love</span>
+        </h1>
+
+        <p class="hero-subtitle fade-up delay-2" data-config="heroSubtitle">
+          thank you for being here, for staying, and for making every day feel like home that i always want to return
+          to.
+        </p>
+
+        <!-- Penghitung Hari Bersama & Alasan Mencintaimu -->
+        <div id="days-counter-card" class="days-counter fade-up delay-3" hidden>
+          <div class="counter-item">
+            <span id="days-together" class="counter-value">0</span>
+            <span class="counter-label">days with you</span>
+            <span id="live-time-together" class="counter-sub">00h : 00m : 00d</span>
+          </div>
+          <div class="counter-divider" aria-hidden="true"></div>
+          <button id="love-reason-btn" class="counter-item counter-interactive" type="button" title="tap to read">
+            <span class="counter-value" id="love-infinite">∞</span>
+            <span class="counter-label">reason why i love you✦</span>
+            <span class="counter-sub">tap to read</span>
+          </button>
+        </div>
+
+        <p id="love-reason-whisper" class="love-reason-whisper fade-up delay-3" aria-live="polite">
+          “because with you, the simplest things always feel like magic.”
+        </p>
+
+        <div class="hero-actions fade-up delay-3">
+          <a href="#surat" class="btn-primary">read letter for you</a>
+          <a href="#galeri" class="btn-secondary">our gallery</a>
+        </div>
+      </div>
+
+      <div class="scroll-indicator" aria-hidden="true">
+        <span>Gulir ke bawah</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PEMUTAR MUSIK FAVORITNYA -->
+    <section id="musik" class="section music-section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">sounds of our journey</span>
+          <h2 class="section-title">favorite songs</h2>
+          <p class="section-desc" data-config="musicNote">
+            play this song while reading every word I wrote for you.
+          </p>
+        </div>
+
+        <div class="music-player-card reveal">
+          <div class="vinyl-wrapper">
+            <div class="vinyl-aura" id="vinyl-aura" aria-hidden="true"></div>
+            <div class="vinyl-notes" id="vinyl-notes" aria-hidden="true">
+              <span>♪</span>
+              <span>♥</span>
+              <span>♫</span>
+            </div>
+            <div id="vinyl-disc" class="vinyl-disc" aria-hidden="true">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-sheen"></div>
+              <div class="vinyl-label">
+                <span class="vinyl-heart">♥</span>
+              </div>
+            </div>
+            <div id="vinyl-tonearm" class="vinyl-tonearm" aria-hidden="true">
+              <div class="tonearm-base"></div>
+              <div class="tonearm-arm"></div>
+              <div class="tonearm-head"></div>
+            </div>
+          </div>
+
+          <div class="music-details">
+            <div class="music-meta">
+              <span class="now-playing-pill" id="music-status-pill">Siap Diputar</span>
+              <h3 class="song-title" id="song-title">Lagu Favoritmu</h3>
+              <p class="song-artist" id="song-artist">Soundtrack Kisah Kita</p>
+              <p class="music-mode-hint" id="music-mode-hint"></p>
+            </div>
+
+            <div class="music-progress-wrap">
+              <div class="progress-bar-bg" id="progress-bar-bg" role="slider" aria-label="Progres lagu" tabindex="0"
+                aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-bar-fill" id="progress-bar-fill"></div>
+              </div>
+              <div class="time-row">
+                <span id="current-time">0:00</span>
+                <span id="total-time">0:00</span>
+              </div>
+            </div>
+
+            <div class="music-controls">
+              <button id="play-pause-btn" class="btn-play" type="button" aria-label="Putar atau jeda musik">
+                <span id="play-icon">▶</span>
+              </button>
+
+              <button id="mute-btn" class="btn-control" type="button" aria-label="Bisukan atau nyalakan suara">
+                <span id="mute-icon">🔊</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PEMBATAS PUITIS -->
+    <div class="romantic-divider reveal" aria-hidden="true">
+      <span class="divider-line"></span>
+      <span class="divider-emblem">❦</span>
+      <span class="divider-line"></span>
+    </div>
+
+    <!-- SECTION 3: GALERI FOTO BERSAMA -->
+    <section id="galeri" class="section gallery-section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Memories frame</span>
+          <h2 class="section-title">Our Photo</h2>
+          <p class="section-desc">
+            Every frame holds a little story that makes me fall in love with you over and over again.
+          </p>
+        </div>
+
+        <div id="polaroid-grid" class="polaroid-grid">
+          <!-- Diisi otomatis dari js/config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PEMBATAS PUITIS -->
+    <div class="romantic-divider reveal" aria-hidden="true">
+      <span class="divider-line"></span>
+      <span class="divider-emblem">♥</span>
+      <span class="divider-line"></span>
+    </div>
+
+    <!-- SECTION 4: TIMELINE KISAH CINTA -->
+    <section id="kisah" class="section story-section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Journey timeline</span>
+          <h2 class="section-title">Our Story</h2>
+          <p class="section-desc">
+            How two strangers slowly became a home for each other.
+          </p>
+        </div>
+
+        <div id="story-timeline" class="story-timeline">
+          <!-- Diisi otomatis dari js/config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PEMBATAS PUITIS -->
+    <div class="romantic-divider reveal" aria-hidden="true">
+      <span class="divider-line"></span>
+      <span class="divider-emblem">✦</span>
+      <span class="divider-line"></span>
+    </div>
+
+    <!-- SECTION 5: SURAT KISAH CINTA & UCAPAN ULANG TAHUN -->
+    <section id="surat" class="section letter-section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">From my heart</span>
+          <h2 class="section-title">Letter for you</h2>
+          <p class="section-desc">
+            press the heart to open the letter
+          </p>
+        </div>
+
+        <div class="envelope-stage reveal">
+          <div id="envelope-box" class="envelope-box">
+            <div class="envelope-back"></div>
+            <div class="envelope-letter-peek" aria-hidden="true">
+              <span>Sepucuk Rindu &amp; Doa</span>
+            </div>
+            <div class="envelope-pocket" aria-hidden="true"></div>
+            <div class="envelope-flap" aria-hidden="true"></div>
+            <button id="wax-seal-btn" class="wax-seal-btn" type="button" aria-label="Buka surat cinta">
+              <span>♥</span>
+              <small>open letter</small>
+            </button>
+            <div class="envelope-front-label">
+              <span>for: <strong class="script-accent" data-config="partnerName">Alsa</strong></span>
+            </div>
+          </div>
+
+          <article id="love-letter-paper" class="love-letter-paper" aria-live="polite" hidden>
+            <div class="letter-corner corner-tl" aria-hidden="true">❦</div>
+            <div class="letter-corner corner-tr" aria-hidden="true">❦</div>
+            <div class="letter-paper-header">
+              <span class="letter-stamp">❤</span>
+              <span class="letter-date-badge">bornday letter &amp; our story</span>
+            </div>
+
+            <p class="letter-salutation" id="letter-salutation"></p>
+            <div class="letter-body" id="letter-body"></div>
+
+            <div class="letter-footer">
+              <div class="letter-actions-inline">
+                <button id="send-hug-btn" class="btn-hug" type="button">
+                  <span aria-hidden="true">♥</span>
+                  <span>Kirim Peluk Hangat</span>
+                </button>
+                <span id="hug-feedback" class="hug-feedback" aria-live="polite"></span>
+              </div>
+              <div class="letter-signoff">
+                <p class="letter-closing" id="letter-closing"></p>
+                <p class="letter-signature" id="letter-signature"></p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: TIUP LILIN & HARAPAN ULANG TAHUN -->
+    <section id="harapan" class="section wish-section">
+      <div class="container">
+        <div id="wish-card" class="wish-card reveal">
+          <div class="wish-card-shimmer" aria-hidden="true"></div>
+          <span class="section-kicker">Make a Wish</span>
+          <h2 class="section-title">blow out the candle, <span class="script-accent"
+              data-config="partnerName">Sayang</span>
+          </h2>
+          <p class="section-desc">
+            close your eyes for a moment, offer up your best prayers on this special night, and then blow out the
+            candles.
+          </p>
+
+          <div class="cake-stage">
+            <div id="candle-glow-halo" class="candle-glow-halo" aria-hidden="true"></div>
+            <div id="wish-shockwave" class="wish-shockwave" aria-hidden="true"></div>
+            <div class="cake">
+              <div class="candles-trio">
+                <div class="candle candle-side">
+                  <span class="flame flame-side" id="candle-flame-left"></span>
+                  <span class="smoke smoke-side" id="candle-smoke-left" aria-hidden="true"></span>
+                  <div class="wick"></div>
+                  <div class="candle-body candle-body-side"></div>
+                </div>
+
+                <div class="candle candle-center">
+                  <button id="candle-flame-btn" class="flame-btn" type="button" aria-label="Tiup lilin ulang tahun">
+                    <span class="flame" id="candle-flame"></span>
+                    <span class="smoke" id="candle-smoke" aria-hidden="true"></span>
+                  </button>
+                  <div class="wick"></div>
+                  <div class="candle-body"></div>
+                </div>
+
+                <div class="candle candle-side">
+                  <span class="flame flame-side" id="candle-flame-right"></span>
+                  <span class="smoke smoke-side" id="candle-smoke-right" aria-hidden="true"></span>
+                  <div class="wick"></div>
+                  <div class="candle-body candle-body-side"></div>
+                </div>
+              </div>
+
+              <div class="cake-berries" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="cake-tier-top">
+                <div class="cake-drips" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i>
+                </div>
+              </div>
+              <div class="cake-icing"></div>
+              <div class="cake-body">
+                <div class="cake-pearls" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="cake-ribbon"></div>
+              </div>
+              <div class="cake-plate"></div>
+              <div class="cake-stand-stem" aria-hidden="true"></div>
+              <div class="cake-stand-base" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div id="wish-input-wrap" class="wish-input-wrap">
+            <input type="text" id="wish-input" class="wish-input" maxlength="140"
+              placeholder="Bisikkan satu harapanmu di sini (opsional)..." aria-label="Tuliskan harapan ulang tahunmu" />
+            <button id="blow-candle-btn" class="btn-primary btn-blow-wish" type="button">
+              <span aria-hidden="true">✨</span>
+              <span>blow &amp; wish</span>
+            </button>
+          </div>
+
+          <div id="wish-celebration-banner" class="wish-celebration-banner" hidden>
+            <span class="celebration-kicker">✦ Selamat Ulang Tahun, <span data-config="partnerName">Alsa</span> ✦</span>
+            <p id="wish-personal-echo" class="wish-personal-echo" hidden></p>
+          </div>
+
+          <p id="wish-result" class="wish-result" aria-live="polite"></p>
+          <button id="relight-btn" class="btn-secondary btn-sm" type="button" hidden>
+            🕯 Nyalakan Lilin Lagi
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Dibuat dengan seluruh cinta oleh <strong data-config="senderName">Yang Selalu Menyayangimu</strong> untuk <strong
+        data-config="partnerName">Alsa</strong> ♥
+    </p>
+  </footer>
+
+  <!-- LIGHTBOX FOTO -->
+  <div id="photo-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" hidden>
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Tutup foto">&times;</button>
+    <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button"
+      aria-label="Foto sebelumnya">&#10094;</button>
+    <div class="lightbox-content">
+      <div id="lightbox-media" class="lightbox-media"></div>
+      <div class="lightbox-caption-box">
+        <div class="lightbox-meta-row">
+          <span id="lightbox-date" class="lightbox-date"></span>
+          <span id="lightbox-counter" class="lightbox-counter"></span>
+        </div>
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+      </div>
+    </div>
+    <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button"
+      aria-label="Foto berikutnya">&#10095;</button>
+  </div>
+
+  <!-- PEMUTAR MUSIK MINI MENGAMBANG -->
+  <div id="floating-music-pill" class="floating-music-pill" hidden>
+    <button id="mini-play-btn" class="mini-play-btn" type="button" aria-label="Putar atau jeda musik">▶</button>
+    <div class="mini-info">
+      <span id="mini-song-title">Lagu Favoritmu</span>
+      <small id="mini-song-state">Sedang diputar</small>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
